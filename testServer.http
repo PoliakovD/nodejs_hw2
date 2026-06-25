@@ -1,0 +1,24 @@
+### 1. Проверка главной страницы (GET к корню)
+GET http://localhost:3000/
+Accept: text/plain
+
+###
+
+### 2. Проверка получения данных из API (GET к /api/data)
+GET http://localhost:3000/api/data
+Accept: application/json
+
+###
+
+### 3. Проверка несуществующей страницы (Ожидается 404)
+GET http://localhost:3000/unknown-route
+
+###
+
+### 4. Проверка неподдерживаемого метода (POST к корню, ожидается 501)
+POST http://localhost:3000/
+Content-Type: application/json
+
+{
+  "test": "data"
+}
